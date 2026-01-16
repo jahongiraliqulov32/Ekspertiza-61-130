@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekspertiza Test Tizimi - 192 Savol</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- index.html head qismiga -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GA_MEASUREMENT_ID');
+</script>
+</head>
+<body>
+    <div class="container">
+        <!-- Test ma'lumotlari -->
+        <div class="test-header">
+            <h1><i class="fas fa-clipboard-check"></i> Ekspertiza Test Tizimi</h1>
+            <div class="test-info">
+                <div class="info-item">
+                    <span class="info-label">Jami savollar:</span>
+                    <span class="info-value" id="total-questions">192</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Hozirgi savol:</span>
+                    <span class="info-value" id="current-question">1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">To'g'ri javoblar:</span>
+                    <span class="info-value" id="correct-count">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Noto'g'ri javoblar:</span>
+                    <span class="info-value" id="incorrect-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-text" id="progress-text">1/192</div>
+        </div>
+
+        <!-- Savol va javoblar -->
+        <div class="question-container">
+            <div class="question-text" id="question-text">
+                Savol yuklanmoqda...
+            </div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Variantlar bu yerda ko'rsatiladi -->
+            </div>
+            
+            <!-- Javob natijasi -->
+            <div class="result-message" id="result-message"></div>
+        </div>
+
+        <!-- Navigatsiya -->
+        <div class="navigation">
+            <button class="nav-btn" id="prev-btn" disabled>
+                <i class="fas fa-arrow-left"></i> Oldingi
+            </button>
+            
+            <div class="action-buttons">
+                <button class="action-btn" id="check-btn" disabled>
+                    <i class="fas fa-check-circle"></i> Tekshirish
+                </button>
+                <button class="action-btn" id="next-btn">
+                    <i class="fas fa-arrow-right"></i> Keyingi
+                </button>
+                <button class="action-btn finish-btn" id="finish-btn">
+                    <i class="fas fa-flag-checkered"></i> Yakunlash
+                </button>
+            </div>
+            
+            <button class="nav-btn" id="jump-btn">
+                <i class="fas fa-random"></i> Savolga o'tish
+            </button>
+        </div>
+
+        <!-- Qisqacha ko'rinish: savol raqamlari -->
+        <div class="questions-overview">
+            <h3><i class="fas fa-list-ol"></i> Savollar ro'yxati</h3>
+            <div class="questions-grid" id="questions-grid">
+                <!-- Savol raqamlari bu yerda ko'rsatiladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Yakunlash modali -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Test Yakunlandi!</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="result-stats">
+                    <div class="stat-box correct">
+                        <h3>To'g'ri javoblar</h3>
+                        <p id="final-correct">0</p>
+                    </div>
+                    <div class="stat-box incorrect">
+                        <h3>Noto'g'ri javoblar</h3>
+                        <p id="final-incorrect">0</p>
+                    </div>
+                    <div class="stat-box total">
+                        <h3>Jami savollar</h3>
+                        <p id="final-total">192</p>
+                    </div>
+                </div>
+                <div class="percentage-result">
+                    <h3>Natija: <span id="final-percentage">0%</span></h3>
+                    <div class="percentage-bar">
+                        <div class="percentage-fill" id="percentage-fill"></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn" id="restart-btn">
+                        <i class="fas fa-redo"></i> Qayta boshlash
+                    </button>
+                    <button class="modal-btn" id="review-btn">
+                        <i class="fas fa-search"></i> Javoblarni ko'rish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Savolga o'tish modali -->
+    <div class="modal-overlay" id="jump-modal">
+        <div class="modal jump-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-external-link-alt"></i> Savol raqamini kiriting</h2>
+                <button class="close-modal" id="close-jump">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="jump-input-container">
+                    <input type="number" id="jump-input" min="1" max="192" placeholder="1 dan 192 gacha">
+                    <button class="modal-btn" id="jump-go-btn">O'tish</button>
+                </div>
+                <p class="jump-hint">1 dan 192 gacha bo'lgan raqamni kiriting</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
